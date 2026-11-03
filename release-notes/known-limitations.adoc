@@ -22,7 +22,6 @@ summary: 已知限制是指 AI Data Engine 不支援的功能。
 Proxy 支援有限:: 您可以使用轉送代理部署 AI Data Engine，但不支援以下 Proxy 功能：
 +
 --
-* TLS 檢查 Proxy，使用自訂憑證授權單位解密和重新簽署 HTTPS 流量。
 * 對 Proxy 的 NTLM、Kerberos 或用戶端憑證驗證。不使用驗證或使用基本身分驗證。
 * SOCKS Proxy。
 * Proxy 自動設定（PAC 檔案或 WPAD）。直接向安裝程式提供 Proxy 主機和連接埠。

@@ -1147,10 +1147,8 @@
   <block id="98509669cc354c861e6c7661cc161069" category="list-text"><block ref="98509669cc354c861e6c7661cc161069" category="inline-link-macro-rx"></block></block>
   <block id="1598742fce8900b14c0cd03e69a01644" category="summary">了解 AI Data Engine 如何與轉送代理配合使用，以及它支援哪些 Proxy 類型和參數。</block>
   <block id="3e5314002910d539e92ed78ea8abc789" category="paragraph">如果您的 AI Data Engine （AIDE） 主機或叢集無法直接存取網際網路，請設定轉送代理，以便安裝程式和 AI Data Engine 可以下載元件、提取 Container 映像，並向 NetApp Console 註冊。單節點和多節點部署的 Proxy 選項相同。準備和執行安裝的步驟有所不同，因此每種部署類型都有自己的工作流程。</block>
-  <block id="af97a4bacfa4ded3c41e9efa538743d1" category="paragraph">Proxy 設定僅適用於 k3s 執行階段和 AI Data Engine，不適用於主機系統。</block>
   <block id="6f7cd77eaad188a6b387a169e7569fc7" category="section-title">使用 Proxy 部署 AI Data Engine</block>
   <block id="7322a3c6bf9a2af41db494888dfa9b6c" category="paragraph">每種部署類型都有自己的主題，其中包含從準備環境到執行安裝程式的完整程序。</block>
-  <block id="c7294ac469c2e1e9a4131f8e51bf2ef7" category="list-text"><block ref="ccec8670a70586616e2f400b9a8d6e6b" category="inline-link-macro-rx"></block>：安裝程式會為 k3s 執行階段和 AI Data Engine 設定 Proxy，包括其信任存放區。</block>
   <block id="7a12200081e8857c8dddc145994b912c" category="list-text"><block ref="ef145446df74d22db1d779d7113de6b9" category="inline-link-macro-rx"></block>：在執行安裝程式之前，您需要在每個節點上設定 Container 執行時間 Proxy 和 CA 憑證信任。</block>
   <block id="2daeca707a22e570c8f47045b73453d4" category="section-title">哪些內容會透過 Proxy 傳輸</block>
   <block id="f3cba6803ac590d85336324a71f1ad90" category="paragraph">只有發往網際網路的流量才會使用 Proxy。所有 AI Data Engine 網際網路目的地都使用連接埠 443 上的 HTTPS，因此您的 Proxy 必須允許<block ref="b57e2519e26151feacdbe52076bc39ec" prefix=" " category="inline-code"></block> 針對 <block ref="b1911f18a48de94498f0696cb6766b69" category="inline-link-macro-rx"></block> 中的每個端點存取連接埠 443。</block>
@@ -1171,7 +1169,6 @@
   <block id="24bda19203c7a74c5355710bc4f99b5f" category="cell">HTTPS 轉送代理</block>
   <block id="3657a7ab011941f667df5f1b6c8e43cc" category="cell">AI Data Engine 透過 TLS 連接到 Proxy。如果 Proxy 憑證是由私有憑證授權單位（CA）簽署，您需要提供該 CA 憑證。</block>
   <block id="1ee5d712c35e40af828d79df894722a3" category="paragraph">您可以透過主機名稱或 IPv4 位址來存取 Proxy。</block>
-  <block id="beb26d80c143cee1e1b8e6150675854d" category="admonition">AI Data Engine 支援標準轉送代理，這些 Proxy 透過 HTTP<block ref="b57e2519e26151feacdbe52076bc39ec" prefix=" " category="inline-code"></block> 建立通道連線，包括 HTTPS 目的地。如果您的 Proxy 會檢查 TLS 流量，請將 <block ref="b1911f18a48de94498f0696cb6766b69" category="inline-link-macro-rx"></block> 中的端點（包括安裝程式下載主機）排除在檢查範圍之外。不支援檢查 TLS 的 Proxy 和其他一些 Proxy 功能。請參閱 <block ref="58ddb149ad752e78b7ddd185699b6c95" category="inline-link-macro-rx"></block>。</block>
   <block id="c4d19b27c40448f8c016a7d298a0d69a" category="paragraph">安裝程式為每個網際網路目的地和每個 AI Data Engine 元件使用一個 Proxy。Proxy 設定會在安裝期間設定。</block>
   <block id="14d160ea2caf676ea81454554cb0597b" category="section-title">Proxy 組態參數</block>
   <block id="83f499a540b1323009c200d6f8cc9396" category="cell">參數</block>
@@ -1185,14 +1182,11 @@
   <block id="0b003c45e2bea82dff19436ed2914393" category="cell"><block ref="5e056c500a1c4b6a7110b50d807bade5" prefix="" category="inline-code"></block></block>
   <block id="60594edf54c705d73fcc049d59b64cf2" category="cell">用於連接 Proxy 伺服器本身的協定。這不是 Proxy 所到達之目的地的配置。大多數轉送代理傾聽純 HTTP，因此請為這些傳遞<block ref="45836f2c7d4b92a8de49a1447b646272" prefix=" " category="inline-code"></block>。</block>
   <block id="255f701581e1f7239a6020087914d2dd" category="cell"><block ref="205783bdc3e6cf12d0c4d2ab78b4ac72" prefix="" category="inline-code"></block></block>
-  <block id="9ee0b4a40d5a080aa84d411aee7e79f3" category="cell">指向 PEM 檔案的路徑，或是指向包含<block ref="af5cc73b319c31cbd55a816803ea580b" prefix=" " category="inline-code"></block> 和<block ref="bdf46f9562b038d0163af0feba0b1dfa" prefix=" " category="inline-code"></block> 檔案之扁平目錄的路徑，其中包含簽署 Proxy 憑證的 CA 憑證。安裝程式會讀取目錄而不遞迴進入子目錄，並將檔案合併成一個套裝組合。憑證由私有 CA 簽署的 HTTPS Proxy 需要此項目。不適用於 HTTP Proxy。</block>
   <block id="60b66d2b8c195fbda550b179e0dc950e" category="cell"><block ref="f3222f04ed2b5e8e447aa6aa96da6f5c" prefix="" category="inline-code"></block></block>
   <block id="bf88f1397b51e232a3af828dfd72b85c" category="cell">用於基本身分驗證的使用者名稱。使用 HTTP Proxy 時，安裝程式會警告憑證以未加密的方式傳輸到 Proxy。需要密碼，透過<block ref="250836a485914dcc4804e333f099295f" prefix=" " category="inline-code"></block>提供或在提示字元處輸入。</block>
   <block id="020648b18db827946f4e473c1b4d9705" category="cell"><block ref="c7457778ef8131d4fe75568461972745" prefix="" category="inline-code"></block></block>
   <block id="2496495242a71cf24c68c2f8bccf9f04" category="cell">指向僅包含 Proxy 密碼的本機檔案的路徑，權限設定為 <block ref="bf8eba0d2a296e4e801f774cf5deb67f" prefix=" " category="inline-code"></block> 或 <block ref="5be2d627851c6f0046e27d5f826187f3" prefix=" " category="inline-code"></block>。如果省略此路徑，安裝程式將提示輸入密碼，但輸入會隱藏。</block>
-  <block id="03209c3f8782a372acffaca0a196313a" category="cell"><block ref="5e003efaf043a045df9c53e46029caae" prefix="" category="inline-code"></block></block>
   <block id="9c1f056e905e057f5ae08ff48164bf96" category="cell"><block ref="4b43b0aee35624cd95b910189b3dc231" prefix="" category="inline-code"></block></block>
-  <block id="4be79ef20da68efb667b4066e941d821" category="cell">Proxy 類型。<block ref="4b43b0aee35624cd95b910189b3dc231" prefix=" " category="inline-code"></block> 是常規轉送代理，且為預設值。請勿變更。不支援 TLS 檢查 Proxy。</block>
   <block id="ceb4950c046e2f8d31950f411dd935e5" category="cell"><block ref="8d05e05aeb0daf51ba7874c62b83c3a6" prefix="" category="inline-code"></block></block>
   <block id="26aeabd0c99c77002e55825fbcd435af" category="cell">—</block>
   <block id="60c5a48404eaa97f00561eb7bcfc1341" category="cell">明確停用 Proxy 組態並跳過 Proxy 提示。僅當主機可直接存取網際網路時才使用此選項。</block>
@@ -1280,9 +1274,7 @@
   <block id="5acd6741c085febfabbdda04dcdc1392" category="cell">Proxy 連接埠</block>
   <block id="75459356f94e91dcd4731dbbf9ad9277" category="cell">輸入 Proxy 連接埠。HTTPS 的預設值為<block ref="13f3cf8c531952d72e5847c4183e6910" prefix=" " category="inline-code"></block>，HTTP 的預設值為<block ref="f033ab37c30201f73f142449d037028d" prefix=" " category="inline-code"></block>。</block>
   <block id="6002ddee82a6ecc6c108726ab4c5dd05" category="cell">Proxy 類型</block>
-  <block id="e50b083d4e725ce845eec79b65a54be1" category="cell">按 Enter 鍵接受預設值。</block>
   <block id="c1a068f5104d9231c3558e9116bbbc0d" category="cell">Proxy 自身憑證的 CA 憑證（僅限 HTTPS，選用）</block>
-  <block id="88cd60aca20f00c4b8aab336c0af03f4" category="cell">輸入 CA 檔案或目錄的路徑。如果 Proxy 憑證是由公用 CA 簽署的，請按 Enter 鍵。</block>
   <block id="60a4c9b4963e5bcfc6ee7bc6c8069fae" category="cell">Proxy 是否需要使用者名稱和密碼？（y/N）</block>
   <block id="829870d24f95f697f603f23c8a6bcc0a" category="cell">如果是，請輸入使用者名稱，然後輸入兩次密碼。安裝程式不會回顯密碼。</block>
   <block id="b08a4fb761f691d596508577dc794413" category="paragraph">如果沒有終端機，安裝程式將不會提示。傳遞<block ref="54dd7f3e346adb464e5de1d233e648ed" prefix=" " category="inline-code"></block>以使用 Proxy，並在 Proxy 需要密碼時傳遞<block ref="250836a485914dcc4804e333f099295f" prefix=" " category="inline-code"></block>。</block>
@@ -1332,11 +1324,8 @@
   <block id="1bacceaa91a57388b9ed045c03c43fa2" category="list-text">NetApp Console 代理程式<block ref="b73290be3504f0507d7e45d060da298b" category="inline-link-rx"></block> 且可從 AI Data Engine 主機存取。執行安裝命令需要 Console 代理程式的 IP。</block>
   <block id="5912aac2785ea31ae3bf0282f0a13597" category="list-text">如果您使用具有私下簽署憑證的 HTTPS Proxy，則 CA 憑證將以 PEM 檔案或包含<block ref="af5cc73b319c31cbd55a816803ea580b" prefix=" " category="inline-code"></block>與<block ref="bdf46f9562b038d0163af0feba0b1dfa" prefix=" " category="inline-code"></block>檔案的扁平目錄的形式位於目標主機上。</block>
   <block id="8e1f18c748fa012e612fd5f1386c47ff" category="section-title">安裝程式設定的內容</block>
-  <block id="f222ffb4588e92bfc9553560eac18926" category="paragraph">在單一節點部署中，AI Data Engine 擁有其安裝所在的虛擬機器。安裝程式會為 Proxy 設定 k3s 執行階段和 AI Data Engine。它不會變更主機的 Proxy 組態，例如作業系統套件管理員。安裝程式會執行下列動作：</block>
   <block id="7856a835e8d09124a503abb8036672d3" category="list-text">透過 Proxy 下載 k3s 安裝指令碼和二進位檔案。它不會為 k3s 或 kubelet 提供系統範圍的 Proxy。</block>
   <block id="72a224172b1db007fcde0c6da1951d87" category="list-text">設定 k3s Container 執行階段，以透過 Proxy 提取映像。</block>
-  <block id="7c3bfc4a90551ce1b0377f9db38f7f12" category="list-text">將您使用<block ref="3086e18244fb07bf2f7a956dfdfd74cc" prefix=" " category="inline-code"></block>提供的 CA 憑證新增至 AI Data Engine 信任庫。</block>
-  <block id="fd40bb249f5bf50c93b41c10bda7fcd9" category="paragraph">您無需設定 k3s Container 執行階段或信任庫。</block>
   <block id="bdc5e9c5a884de175883a0ed1970e37c" category="list-text">選擇 *單一節點* 部署選項，然後選擇 *下一步*。</block>
   <block id="2f1cebdaa3de9995dd0df659a6447129" category="paragraph">這些規模是建議的基準值，並非硬性限制。如果您的環境超出這些範圍，請參閱 <block ref="2769087076130f615443f3397060b973" category="inline-link-macro-rx"></block>。</block>
   <block id="8cd9496324785564cae2525192958efa" category="list-text">如果目標主機可以直接連線至 <block ref="4c4f879555eebdc55d06ba6971793b7e" prefix=" " category="inline-code"></block>，請跳過下一節並繼續執行 <block ref="805405ea7a299a3bb10e480e909d5b90" category="inline-xref-macro-rx"></block>。執行複製的安裝命令。安裝程式會提示您輸入 Proxy 設定。若要改為在命令列中提供這些設定，請參閱 <block ref="b88a244599bed3d787766802e7d4ae51" category="inline-xref-macro-rx"></block>。</block>
@@ -2333,7 +2322,6 @@
   <block id="810fe52eb9ffd675e4217ebb58843e5f" category="list-text">AIDE 單節點部署和 AIDE 多節點部署是分隔的部署類型。沒有受支援的移轉路徑可以將現有部署從一種類型移轉到另一種類型。</block>
   <block id="18747618de9278a3847d1ed7ff4c7c6d" category="list-text">Proxy 支援有限</block>
   <block id="e3d1854208949c896c93cbf435878026" category="list-text">您可以使用轉送代理部署 AI Data Engine，但不支援以下 Proxy 功能：</block>
-  <block id="57630f1bf0ef359abf343f64b08a1653" category="list-text">TLS 檢查 Proxy，使用自訂憑證授權單位解密和重新簽署 HTTPS 流量。</block>
   <block id="a237f9e3a7cc67af6cf56d55514506c2" category="list-text">對 Proxy 的 NTLM、Kerberos 或用戶端憑證驗證。不使用驗證或使用基本身分驗證。</block>
   <block id="d950775c1e7a3518c8b69dc6889e1158" category="list-text">SOCKS Proxy。</block>
   <block id="517e612e22b7ee4c14d15237052b7639" category="list-text">Proxy 自動設定（PAC 檔案或 WPAD）。直接向安裝程式提供 Proxy 主機和連接埠。</block>
@@ -2456,4 +2444,39 @@
   <block id="98671823854fbaa022d36d4b45c170b1" category="paragraph">^1^ 磁碟值是指作業系統、k3s 執行階段和 AIDE 資料共享單一磁碟時所需的最小可用空間。它包括作業系統、k3s、kubelet 和日誌所需的 65 GB，以及 AIDE 資料 Volume（小型 500 GB，中型 2,000 GB，大型 6,000 GB）。如果這些元件位於分隔的磁碟上，請參閱 <block ref="c8a768aed5d15586e7b257318c3f6542" category="inline-link-macro-rx"></block>。</block>
   <block id="1d35cbf08d110ca820c6fb072aa6eaad" category="admonition">對於所有部署規模，建議使用 NVMe SSD 或其他固態儲存設備。在單節點部署中，AIDE 資料 Volume 應使用區塊儲存設備，而非 NFS。以 NFS 為後端的儲存設備可能會導致效能下降。</block>
   <block id="3921920d773e0773220648a61f30aadd" category="cell">565 GB 至 6,065 GB SSD 區塊儲存設備，8,000 至 16,000 IOPS，1,000 至 2,000 MB/s 處理量</block>
+  <block id="7962d0283243054797f035f798af892a" category="paragraph">安裝程式不會為主機上的其他軟體（例如軟體套件管理程式）設定 Proxy。對於單節點部署，安裝程式會為 k3s 和 AI Data Engine 設定 Proxy，並將您使用<block ref="3086e18244fb07bf2f7a956dfdfd74cc" prefix=" " category="inline-code"></block>提供的 CA 憑證新增至主機信任庫。對於多節點部署，安裝程式僅設定 AI Data Engine 工作負載。您需要在每個節點上設定 Container 執行階段 Proxy 和憑證信任。</block>
+  <block id="f53f51af966afb66677b63ef0249270e" category="list-text"><block ref="ccec8670a70586616e2f400b9a8d6e6b" category="inline-link-macro-rx"></block>：安裝程式會為 k3s 執行時期和 AI Data Engine 設定 Proxy，並將您提供的 CA 憑證新增至信任儲存體。</block>
+  <block id="de629515b6bb1ab6cfa6e705b986f81a" category="cell">TLS 檢查 Proxy</block>
+  <block id="76982df8043770089103253e967e73cc" category="cell">Proxy 解密 HTTPS 流量，並使用其自身的檢查 CA 重新簽署每個目的地的憑證。設定<block ref="ed7063afc504c3ab9bf2cdb9fa41948a" prefix=" " category="inline-code"></block>並使用<block ref="3086e18244fb07bf2f7a956dfdfd74cc" prefix=" " category="inline-code"></block>提供檢查 CA 憑證。Proxy 可以傾聽 HTTP 或 HTTPS。</block>
+  <block id="82d133e3955da110c3499b64d8a67f61" category="section-title">支援的 Proxy 類型</block>
+  <block id="e104c6dfc2107e143b34f0f811178d16" category="paragraph">AI Data Engine 支援兩種 Proxy 類型。使用<block ref="02d0886e4f7807fa318def1929a0ecf3" prefix=" " category="inline-code"></block>設定類型。</block>
+  <block id="71f18f0c056be604d58ed59195a34b0b" category="cell">常規轉送代理<block ref="4b43b0aee35624cd95b910189b3dc231" prefix="(" category="inline-code"></block>）</block>
+  <block id="3a7241eabbb6f080ce19700b6a51ca39" category="cell">TLS 檢查 Proxy <block ref="e358efa489f58062f10dd7316b65649e" prefix="(" category="inline-code"></block>）</block>
+  <block id="08a202d3972bf063bfd3f5e5ffc3c471" category="cell">它如何處理 HTTPS 流量</block>
+  <block id="b0b1fe75899bccbfc6c4d775b4246d4a" category="cell">使用 HTTP 建立隧道連線<block ref="b57e2519e26151feacdbe52076bc39ec" prefix=" " category="inline-code"></block>，並且不會變更目的地憑證。</block>
+  <block id="c4da7b26a861bc6f7e44834192bfed3b" category="cell">解密 HTTPS 流量，並使用 Proxy 的檢查 CA 重新簽署每個目的地的憑證。</block>
+  <block id="d13a02a67659b7f2f59707ef9bbcb83a" category="cell"><block ref="3086e18244fb07bf2f7a956dfdfd74cc" prefix="" category="inline-code"></block></block>
+  <block id="b34794176d2ed638374b6ee488eea756" category="cell">僅當 Proxy 本身使用 HTTPS 且其憑證由私有 CA 簽署時才需要。</block>
+  <block id="534b86cf14efcf1059c1d8de5a7f80a6" category="cell">必要。請提供 Proxy 用於檢查的 CA 憑證。如果省略，安裝程式將在建立任何網路連線之前拒絕該命令。</block>
+  <block id="44648f58df6a9a10d54a5a170f4a9147" category="cell"><block ref="02d0886e4f7807fa318def1929a0ecf3" prefix="" category="inline-code"></block></block>
+  <block id="ba99042234469ee37d4bfb4570179be6" category="cell"><block ref="4b43b0aee35624cd95b910189b3dc231" prefix="" category="inline-code"></block> (預設)</block>
+  <block id="6992fc08222b867c8f115f436fb365ee" category="cell"><block ref="e358efa489f58062f10dd7316b65649e" prefix="" category="inline-code"></block></block>
+  <block id="3b03ec25f2778dcc4f75f980bc8bbca0" category="paragraph">TLS 檢測 Proxy 與 HTTPS Proxy 不同。HTTPS Proxy 是您透過 TLS 連線的 Proxy <block ref="79d80343646ba2d0bf56e35b1b72255c" prefix="(" category="inline-code"></block>）。TLS 檢測 Proxy 是一種 Proxy，它會重新簽署您透過它所存取之目的地的憑證。TLS 檢測 Proxy 可以使用任一種方案。</block>
+  <block id="606830774a3b364da3998888397a1613" category="paragraph">某些 Proxy 功能不受支援。請參閱<block ref="58ddb149ad752e78b7ddd185699b6c95" category="inline-link-macro-rx"></block>。</block>
+  <block id="817778d45a5e740a9e0a535b1a3232fe" category="paragraph">包含 Proxy 之 CA 憑證的 PEM 檔案路徑，或是<block ref="af5cc73b319c31cbd55a816803ea580b" prefix=" " category="inline-code"></block>與<block ref="bdf46f9562b038d0163af0feba0b1dfa" prefix=" " category="inline-code"></block>檔案的扁平目錄路徑。安裝程式會讀取目錄而不遞迴進入子目錄，並將檔案合併為一個套裝組合。</block>
+  <block id="40f30cb48d2b972b5e7d0308683e460f" category="paragraph">以下情況需要這樣做：</block>
+  <block id="3bf06875c31f7c156e84090ccfcf69dd" category="list-text">您使用的 HTTPS Proxy 憑證是由私有 CA 簽署。請提供簽署該 Proxy 憑證的 CA 憑證。</block>
+  <block id="360b4834ac3fa863bc3b5076881e193f" category="list-text">您使用的是支援 TLS 檢查的 Proxy <block ref="ed7063afc504c3ab9bf2cdb9fa41948a" prefix="(" category="inline-code"></block>）。請提供 Proxy 用於檢查的 CA 憑證。</block>
+  <block id="fd85e4471e251560cb4e45ddf1024c20" category="paragraph">請勿針對您透過 HTTP <block ref="45836f2c7d4b92a8de49a1447b646272" prefix="(" category="inline-code"></block>） 連線的一般 Proxy <block ref="08ac9f97a1d4929e3bc7059b15086f44" prefix="(" category="inline-code"></block>） 指定此項目。由於沒有 Proxy 憑證需要驗證，因此安裝程式不會使用 CA 憑證。</block>
+  <block id="08a5ba5f7fd9e3e11ac7a749a42a613a" category="cell"><block ref="02df1149f6a4954f64200915d438a578" prefix="" category="inline-code"></block></block>
+  <block id="8caf8340ca46ee72b12c4489f845c878" category="cell">Proxy 類型。<block ref="4b43b0aee35624cd95b910189b3dc231" prefix=" " category="inline-code"></block> 是常規轉送代理，也是預設值。<block ref="e358efa489f58062f10dd7316b65649e" prefix=" " category="inline-code"></block> 是 TLS 檢查 Proxy，會重新簽署每個目的地的憑證。使用 <block ref="e358efa489f58062f10dd7316b65649e" prefix=" " category="inline-code"></block> 時，您也必須指定 <block ref="3086e18244fb07bf2f7a956dfdfd74cc" prefix=" " category="inline-code"></block>。</block>
+  <block id="b650b45b8376441ba76e3f9960be42f2" category="list-text">如果您使用支援 TLS 偵測的 Proxy，則安裝程式主機上必須擁有格式相同的偵測 CA 憑證。安裝程式需要此憑證。</block>
+  <block id="8969c61017402acb56f24f26a3c07a2f" category="list-text">如果您使用 TLS 檢查 Proxy，則每個節點上的受信任 CA 憑證必須包含 Proxy 的檢查 CA 憑證。</block>
+  <block id="dbd69538e605e4a7a76ded30cf71cf72" category="cell">輸入 <block ref="4b43b0aee35624cd95b910189b3dc231" prefix=" " category="inline-code"></block> 作為一般轉送代理，或輸入 <block ref="e358efa489f58062f10dd7316b65649e" prefix=" " category="inline-code"></block> 作為 TLS 檢查 Proxy。按 Enter 鍵接受預設值 <block ref="4b43b0aee35624cd95b910189b3dc231" prefix=" " category="inline-code"></block>。</block>
+  <block id="aec0ec89539d6a7c23a5905b8b278445" category="cell">輸入 CA 檔案或目錄的路徑。如果 Proxy 憑證是由公用 CA 簽署的，請按 Enter 鍵。對於 TLS 檢查 Proxy，請輸入檢查 CA 憑證的路徑。此為必填項目。</block>
+  <block id="20133107aeb82fdaac271225d32fc731" category="list-text">如果您使用支援 TLS 偵測的 Proxy，則目標主機上必須擁有格式相同的偵測 CA 憑證。安裝程式需要此憑證。</block>
+  <block id="3fb703c2f9ba948053e001a180e6619d" category="paragraph">在單節點部署中，AI Data Engine 擁有其安裝所在的虛擬機器。安裝程式會為 Proxy 設定 k3s 執行階段和 AI Data Engine。它不會變更主機上其他軟體（例如作業系統套件管理程式）的 Proxy 組態。安裝程式執行下列動作：</block>
+  <block id="ff61beab28830a32f42017a97238b2a8" category="list-text">將您使用<block ref="3086e18244fb07bf2f7a956dfdfd74cc" prefix=" " category="inline-code"></block>提供的 CA 憑證新增至主機信任庫和 AI Data Engine 信任庫。</block>
+  <block id="eb200568aee5a705049690b7da595dc2" category="paragraph">您無需設定 k3s Container 執行階段。您提供 CA 憑證，安裝程式會將其新增至信任儲存區。</block>
+  <block id="a7e20f61a117c0d692a550f65168769c" category="cell">輸入 CA 檔案或目錄的路徑。如果 Proxy 憑證是由公用 CA 簽署，請按 Enter 鍵。對於 TLS 檢查 Proxy，請輸入所需檢查 CA 憑證的路徑。</block>
 </blocks>

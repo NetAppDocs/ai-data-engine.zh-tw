@@ -38,6 +38,7 @@ summary: 當目標主機僅透過傳出 Proxy 連線至網際網路時，從 Net
 * 您已設定 Proxy 以允許 link:aide-requirements.html#outbound-internet-access["傳出網際網路存取"] 中的端點。
 * 您知道 Proxy 主機、連接埠和協定 (`http` 或  `https`）。如果 Proxy 需要驗證，您也知道使用者名稱和密碼。
 * 如果您使用具有私下簽署憑證的 HTTPS Proxy，則 CA 憑證將以 PEM 檔案或包含 `.crt`與 `.pem`檔案的扁平目錄的形式位於目標主機上。
+* 如果您使用支援 TLS 偵測的 Proxy，則目標主機上必須擁有格式相同的偵測 CA 憑證。安裝程式需要此憑證。
 
 
 
@@ -48,14 +49,14 @@ NOTE: 安裝程式僅用於首次安裝 AIDE。請勿使用它來升級 AIDE。�
 [[what-the-installer-configures]]
 == 安裝程式設定的內容
 
-在單一節點部署中，AI Data Engine 擁有其安裝所在的虛擬機器。安裝程式會為 Proxy 設定 k3s 執行階段和 AI Data Engine。它不會變更主機的 Proxy 組態，例如作業系統套件管理員。安裝程式會執行下列動作：
+在單節點部署中，AI Data Engine 擁有其安裝所在的虛擬機器。安裝程式會為 Proxy 設定 k3s 執行階段和 AI Data Engine。它不會變更主機上其他軟體（例如作業系統套件管理程式）的 Proxy 組態。安裝程式執行下列動作：
 
 * 透過 Proxy 下載 k3s 安裝指令碼和二進位檔案。它不會為 k3s 或 kubelet 提供系統範圍的 Proxy。
 * 設定 k3s Container 執行階段，以透過 Proxy 提取映像。
-* 將您使用 `--proxy-ca-cert`提供的 CA 憑證新增至 AI Data Engine 信任庫。
+* 將您使用 `--proxy-ca-cert`提供的 CA 憑證新增至主機信任庫和 AI Data Engine 信任庫。
 
 
-您無需設定 k3s Container 執行階段或信任庫。
+您無需設定 k3s Container 執行階段。您提供 CA 憑證，安裝程式會將其新增至信任儲存區。
 
 
 
@@ -206,10 +207,10 @@ chmod 600 /root/.aide-proxy-password
 | Proxy 連接埠 | 輸入 Proxy 連接埠。HTTPS 的預設值為 `443`，HTTP 的預設值為 `80`。 
 
 
-| Proxy 類型 | 按 Enter 鍵接受預設值。 
+| Proxy 類型 | 輸入  `r` 作為一般轉送代理，或輸入  `t` 作為 TLS 檢查 Proxy。按 Enter 鍵接受預設值  `r`。 
 
 
-| Proxy 自身憑證的 CA 憑證（僅限 HTTPS，選用） | 輸入 CA 檔案或目錄的路徑。如果 Proxy 憑證是由公用 CA 簽署的，請按 Enter 鍵。 
+| Proxy 自身憑證的 CA 憑證（僅限 HTTPS，選用） | 輸入 CA 檔案或目錄的路徑。如果 Proxy 憑證是由公用 CA 簽署，請按 Enter 鍵。對於 TLS 檢查 Proxy，請輸入所需檢查 CA 憑證的路徑。 
 
 
 | Proxy 是否需要使用者名稱和密碼？（y/N） | 如果是，請輸入使用者名稱，然後輸入兩次密碼。安裝程式不會回顯密碼。 
@@ -248,6 +249,15 @@ chmod 600 /root/.aide-proxy-password
 --proxy-port 8443 \
 --proxy-scheme https \
 --proxy-ca-cert /root/proxy-ca.pem
+----
+.TLS 檢查 Proxy
+[source, bash]
+----
+--proxy-host proxy.example.com \
+--proxy-port 3128 \
+--proxy-scheme http \
+--proxy-type t \
+--proxy-ca-cert /root/inspection-ca.pem
 ----
 * 如果您的 Proxy 不需要驗證，請省略 `--proxy-user`和 `--proxy-password-file`。
 * 如果您指定 `--proxy-user`而未指定 `--proxy-password-file`，則從終端機執行安裝程式時，安裝程式會提示您輸入密碼。
