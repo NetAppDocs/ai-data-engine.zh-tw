@@ -148,7 +148,6 @@
   <block id="2660064e68655415da2628c2ae2f7592" category="cell">小型</block>
   <block id="c74d97b01eae257e44aa9d5bade97baf" category="cell">16</block>
   <block id="7fffe4f81cc10365684f8c3ef5dfc752" category="cell">64 GB</block>
-  <block id="47a5e6e39f64ff5d5dfb25da1aa3f3f2" category="cell">500 GB</block>
   <block id="b7bc1c544eac128f494cbef4dde51844" category="cell">8,000</block>
   <block id="253904cf11e154c1467da791e2916dff" category="cell">1,000 MB/s</block>
   <block id="542a51a19678b099661225e50ca14113" category="cell">1 GbE</block>
@@ -156,19 +155,16 @@
   <block id="87f8a6ab85c9ced3702b4ea641ad4bb5" category="cell">中</block>
   <block id="6364d3f0f495b6ab9dcf8d3b5c6e0b01" category="cell">32</block>
   <block id="da41e52384d87f5c6c3e5e945da60a14" category="cell">128 GB</block>
-  <block id="4399cdb8f35c7f54994fbd6ad16ae51d" category="cell">2 TB</block>
   <block id="29ca150c07f43a7c676ecb487e3b8100" category="cell">12,000</block>
   <block id="37b2db17d6593a3788376bf9bb6c1535" category="cell">1,500 MB/s</block>
   <block id="8452946a913c5da5d0753b575bc8e7b6" category="cell">10 億</block>
   <block id="3a69b34ce86dacb205936a8094f6c743" category="cell">大型</block>
   <block id="26657d5ff9020d2abefe558796b99584" category="cell">96</block>
   <block id="a10c56d6d6012a90b60e77f2248ee70f" category="cell">192 GB</block>
-  <block id="ab4bf7c1be6270d2b6e2a29d2048d9ba" category="cell">6 TB</block>
   <block id="5fd87da18bd5a2e29a0cc852c332a1ba" category="cell">16,000</block>
   <block id="97fcefbae965abf290381c16b678b7ec" category="cell">2,000 MB/s</block>
   <block id="f813d4c41b3987dfffdcc0cea30c64cf" category="cell">10 GbE</block>
   <block id="68c08a4d5037c95bc8fba88bfb68be34" category="cell">30 億</block>
-  <block id="8d13605af92cc217c85c4ad45d6f7c6e" category="admonition">對於所有部署規模，建議使用 NVMe SSD 或其他固態儲存設備。此表中的磁碟容量值僅反映 AIDE 資料 Volume 的儲存設備。如果作業系統、k3s 執行時間和 AIDE 資料都共享單一磁碟，則在所選規模的磁碟容量值上增加約 65 GB。例如，單一磁碟上的小型部署總共需要約 565 GB 的空間。</block>
   <block id="f8a25fbf01ad745086d3090cb86949e9" category="inline-xref">小型、中型和大型組態</block>
   <block id="5616873f83786e41d208235efcb21dfa" category="list-text">規模建議的依據是什麼</block>
   <block id="b3175af68c1f955a338904f52f52c31b" category="list-text">*檔案和目錄總數*：要建立目錄的物件總數是運算和儲存設備需求的主要驅動因素。物件數量越多，所需的記憶體容量、CPU 和儲存設備就相對越多。</block>
@@ -1085,7 +1081,6 @@
   <block id="62fb94264e63c99b6666c69cf2336fee" category="inline-link-macro">AIDE 單節點部署先決條件</block>
   <block id="a6dbd43ac79f857e6acf2b98ffe1bdb5" category="paragraph">您只需提供一台 Linux 虛擬機，AI Data Engine 就會自動資源配置其他所有元件，包括 k3s。您無需設定或管理 Kubernetes。有關主機準備、磁碟空間和防火牆要求，請參閱 <block ref="30378152137780b1343abd950399cc99" category="inline-link-macro-rx"></block>。</block>
   <block id="082e9f9f9eac49431c9dd52aa65a3016" category="paragraph">這些大小是建議的基準組態，針對三到四天的初始掃描時間範圍最佳化的，並非硬性限制。請參閱 <block ref="d9273ec958faaa17b85637984eec7c24" category="inline-xref-macro-rx"></block> 以了解這些數字的依據以及如何進一步擴充。</block>
-  <block id="2ef570b365e646b9e4e14ea0f70de151" category="admonition">在單節點部署中，AIDE 資料 Volume 應使用區塊儲存設備，而非 NFS。NFS 支援的儲存設備可能會導致效能下降。</block>
   <block id="8e03e3677d8c961349ada429230ab481" category="paragraph"><block ref="cbc71e6481fe1bee8d9b47676272cf81" category="inline-xref-macro-rx"></block>這些是建議的三到四天初始掃描視窗的基準值，而不是軟體強制執行的硬性限制。</block>
   <block id="d87d6d74f181d103fcb7638f69d559ab" category="list-text">如果部署規模太小或超出部署規模，會發生什麼情況</block>
   <block id="fec4f790c8dff202a3bad5623025c173" category="paragraph">每種組態都針對特定的檔案數量和掃描速率進行了最佳化。如果您的環境超出組態支援的範圍，則可能會出現以下情況：</block>
@@ -1390,7 +1385,6 @@
   <block id="3a28817f02c31eee865bf9435ed27b5b" category="cell">16 至 96 個 vCPU，64 至 192 GB RAM</block>
   <block id="e2b4c11471f615af6e4bd33fc57291a3" category="cell">每個節點 32 至 64 個 vCPU，128 至 256 GB RAM</block>
   <block id="8c4aa541ee911e8d80451ef8cc304806" category="cell">儲存</block>
-  <block id="a4e62e78fb44c7bcc4cab6197e7df01e" category="cell">500 GB 至 6 TB SSD 區塊儲存設備，8,000 至 16,000 IOPS，1,000 至 2,000 MB/s 處理量</block>
   <block id="70ff3d7c57709db6606f29447ca330d4" category="cell">叢集總容量為 4 至 24 TB，每個節點 8,000 至 16,000 IOPS，每個節點處理量為 1,000 至 2,000 MB/s</block>
   <block id="23316bfbb81577bbaa968ba437e38525" category="cell">1 GbE（大型時建議使用 10 GbE）</block>
   <block id="f89a3dbc6da2210d010dec2e800d1634" category="cell">1 至 10 GbE</block>
@@ -2455,4 +2449,11 @@
   <block id="ce1ff4929e931e0a9e296c5119ebe35f" category="paragraph">模型上下文協定（MCP）是一種開放式標準，允許 AI 用戶端連接到外部資料來源和工具。AI Data Engine 提供了一個名為 Governed Access Gateway 的 MCP 伺服器，以便 AI 用戶端可以查詢 AI Data Engine 中繼資料目錄，而無需直接存取您的儲存設備系統。</block>
   <block id="b3f8a213ee90b07430fa6544a953258e" category="list-text">*傳送電子郵件通知*：向您指定的收件者傳送電子郵件通知，並允許您設定通知間隔。</block>
   <block id="0fc062c582fefae15df8a053a39add04" category="list-text">選擇 *傳送電子郵件通知* 行動，選擇通知間隔，並輸入收件者電子郵件地址。</block>
+  <block id="93350292e2f2688c52973eee60d86c4d" category="cell">565 GB ^1^</block>
+  <block id="911b65193cfad86c49e96387ab377b25" category="cell">2,065 GB ^1^</block>
+  <block id="cc4e0bff936f020bbb53095ddd630797" category="cell">6,065 GB ^1^</block>
+  <block id="d69ec7ac138731ff864db968b49d9267" category="inline-link-macro">單一節點先決條件中的磁碟空間</block>
+  <block id="98671823854fbaa022d36d4b45c170b1" category="paragraph">^1^ 磁碟值是指作業系統、k3s 執行階段和 AIDE 資料共享單一磁碟時所需的最小可用空間。它包括作業系統、k3s、kubelet 和日誌所需的 65 GB，以及 AIDE 資料 Volume（小型 500 GB，中型 2,000 GB，大型 6,000 GB）。如果這些元件位於分隔的磁碟上，請參閱 <block ref="c8a768aed5d15586e7b257318c3f6542" category="inline-link-macro-rx"></block>。</block>
+  <block id="1d35cbf08d110ca820c6fb072aa6eaad" category="admonition">對於所有部署規模，建議使用 NVMe SSD 或其他固態儲存設備。在單節點部署中，AIDE 資料 Volume 應使用區塊儲存設備，而非 NFS。以 NFS 為後端的儲存設備可能會導致效能下降。</block>
+  <block id="3921920d773e0773220648a61f30aadd" category="cell">565 GB 至 6,065 GB SSD 區塊儲存設備，8,000 至 16,000 IOPS，1,000 至 2,000 MB/s 處理量</block>
 </blocks>
