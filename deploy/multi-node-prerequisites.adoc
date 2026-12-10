@@ -13,7 +13,7 @@ summary: 準備您的 Kubernetes 叢集、安裝程式主機、節點、NFS 伺�
 [role="lead"]
 對於 AI Data Engine（AIDE）的多節點部署，您需要自備 Kubernetes 叢集。安裝程式會將 AI Data Engine 部署到您現有的叢集上，但不會對其進行資源配置或管理。在執行安裝命令之前，請準備好叢集、節點、儲存設備和安裝程式主機。
 
-在執行安裝命令之前，您的環境必須符合下列各節中的要求。有關節點規模、支援的 Kubernetes 版本和網路連接埠，請參閱 link:aide-requirements.html["AIDE 要求"]。
+在執行安裝命令之前，您的環境必須滿足下列各節中的要求。有關節點規模、CPU、支援的 Kubernetes 版本和網路連接埠，請參閱 link:aide-requirements.html["AIDE 要求"]。
 
 
 

@@ -13,7 +13,7 @@ summary: 透過驗證存取、磁碟空間、防火牆規則和作業系統套�
 [role="lead"]
 對於 AI Data Engine （AIDE） 的單一節點部署，您需要提供一台 Linux 虛擬機器。安裝程式會安裝 k3s，使用本機 hostPath 儲存設備作為 AIDE 組態 Volume，並設定核心參數、主機目錄和 Kubernetes 資源。在執行安裝命令之前，請先準備好虛擬機器，檢查其存取和工具、可用磁碟空間、防火牆規則以及作業系統套件。
 
-在執行安裝命令之前，您的虛擬機器必須符合下列各節的要求。如需虛擬機器規模、支援的作業系統和網路連接埠，請參閱 link:aide-requirements.html["AIDE 要求"]。
+在執行安裝命令之前，您的虛擬機器必須符合下列各節的要求。有關虛擬機器規模、CPU、支援的作業系統和網路連接埠，請參閱 link:aide-requirements.html["AIDE 要求"]。
 
 
 

@@ -20,7 +20,10 @@ AI Data Engine （AIDE） 中的受控 AI 存取使用 Microsoft Entra ID 來驗
 [[before-you-begin]]
 == 開始之前
 
-* 您擁有一個 Microsoft Entra ID 租戶，並且擁有在該租戶中註冊應用程式和授予同意的角色，例如應用程式系統管理員或雲端應用程式系統管理員。
+
+NOTE: AIDE 目前僅支援 Azure 公用（商業）雲端中的 Microsoft Entra ID，其透過 `\https://login.microsoftonline.com/`進行驗證。
+
+* 您在 Azure 公用（商業）雲端中擁有一個 Microsoft Entra ID 租戶，並且擁有允許您在該租戶中註冊應用程式和授予同意的角色，例如應用程式管理員或雲端應用程式管理員。
 * 您擁有 AI Data Engine 系統管理員在 link:prepare-mcp-host.html["準備 MCP 主機"] 中設定的 AIDE 叢集主機名稱。該主機名稱必須位於已註冊的 DNS 網域中，且該網域已在您的 Entra ID 租戶中驗證。
 
 

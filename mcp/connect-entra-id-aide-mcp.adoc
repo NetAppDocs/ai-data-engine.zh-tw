@@ -20,6 +20,9 @@ summary: 身為 AI Data Engine 系統管理員，請在 NetApp Console 中將 Mi
 [[before-you-begin]]
 == 開始之前
 
+
+NOTE: AIDE 目前僅支援 Azure 公用（商業）雲端中的 Microsoft Entra ID，其透過 `\https://login.microsoftonline.com/`進行驗證。
+
 * 您必須擁有 _AI Data Engine 系統管理員_ 角色。
 * AI Data Engine 已部署並掃描了至少一個資料來源。請參閱link:../data-sources/connect-data-source.html["連接資料來源"]。
 * AIDE 叢集主機名稱設定在已註冊的 DNS 網域上，該網域已在您的 Entra ID 租戶中驗證。請參閱 link:prepare-mcp-host.html["準備 MCP 主機"]。

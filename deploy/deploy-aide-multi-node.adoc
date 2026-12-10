@@ -28,7 +28,7 @@ IMPORTANT: 如果您的叢集節點或安裝程式主機只能透過傳出 Proxy
 * 您的 Kubernetes 叢集符合 link:multi-node-prerequisites.html["AIDE 多節點部署的先決條件"] 和 link:aide-requirements.html["AIDE 要求"] 中所述的多節點先決條件。
 * 在您執行安裝命令之前， `aide` 命名空間已存在於叢集中。
 * 排程 AI Data Engine 工作負載的節點具有 link:multi-node-prerequisites.html#node-labels["節點標籤"] 中說明的節點標籤。
-* 叢集上提供已設定的 StorageClass（預設名稱： `aide-sc`），並用於 AIDE 的有狀態後端服務。
+* 已設定的 StorageClass（預設名稱： `aide-sc`）在叢集上可用，並用於 AIDE 中的有狀態後端服務。
 
 
 *儲存和 NetApp Console*

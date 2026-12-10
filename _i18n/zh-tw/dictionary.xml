@@ -91,7 +91,6 @@
   <block id="3540fa5efa78b3ae6e9c7d52a1e7d21a" category="list-text"><block ref="3540fa5efa78b3ae6e9c7d52a1e7d21a" category="inline-link-macro-rx"></block></block>
   <block id="949195768b714c50c6fc8c9385a74cc5" category="inline-link-macro">調查您的資料</block>
   <block id="a7b69c2f48ed01caa5360edd3b7e1922" category="list-text"><block ref="a7b69c2f48ed01caa5360edd3b7e1922" category="inline-link-macro-rx"></block></block>
-  <block id="3feb21bfc5c576b8b0ba88831f152f9e" category="summary">在部署 AI Data Engine 之前，請先審查基礎架構和連網需求。</block>
   <block id="9251700e586dc1a410f2e755a8643751" category="section-title">網路需求</block>
   <block id="6cd7be1b5f82b01b11188317c9ab762d" category="paragraph">必須開啟以下網路連線：</block>
   <block id="c2cc7082a89c1ad6631a2f66af5f00c0" category="cell">連線</block>
@@ -971,7 +970,6 @@
   <block id="accf00990e4f73ef2e7862a523dc6127" category="paragraph">將掃描範圍集中在您需要分析的資料資源上，而無需重新設定整個系統。啟用初始設定期間未選擇或無法使用之資源的掃描，並停用您不需要分析的 Volume、共享或儲存桶的掃描。</block>
   <block id="c3f855b48d2c29332f433e7d50bba512" category="list-text">找到要更新的系統。</block>
   <block id="22f6f9f330dae3bc94d9b15b30b7693d" category="list-text">找到要停用的系統。</block>
-  <block id="8a600b70b6bf337edbe80c6fdf28012c" category="paragraph">在部署 AI Data Engine （AIDE） 之前，請審查您環境的連網、Kubernetes、規模和作業系統需求。對於單節點部署，您只需提供一台 Linux VM，AI Data Engine 就會自動配置其他所有元件。對於多節點部署，您需要自備 Kubernetes 叢集。</block>
   <block id="c931f43cdebeddd30f7c12763c7aa0b1" category="cell">控制台代理程式至 NetApp Console</block>
   <block id="7bc365291c9fad1c4c2e4830ddad8c94" category="cell">Console 代理程式至 ONTAP</block>
   <block id="c126b1268222aa0fa1c70f22a4ce892c" category="cell">控制台代理程式到 AI Data Engine</block>
@@ -1029,7 +1027,6 @@
   <block id="b10c9d7ed07e294db40ded60ddcabbfc" category="cell">AWS Cognito 存取，用於將產品使用計量從 AI Data Engine 個體傳送至 NetApp。也用於 Proxy 連接性測試。</block>
   <block id="2c64e7541c174f8cd8405dac00af7701" category="cell">日誌和計量串流</block>
   <block id="221528db6117875f8ec78776832f3e7f" category="cell"><block ref="67a9fbffc3d0b583f235ad2a61c72ee2" prefix="" category="inline-code"></block></block>
-  <block id="a27d78bdf3098607581fe9a25c4ed9c4" category="cell">僅當您使用受控 AI 存取（MCP）時才需要。Microsoft Entra ID 租戶探索和簽署金鑰擷取。</block>
   <block id="2a9742483beded7c303cea13d6f32216" category="cell"><block ref="ce4220ec2fba9fe435e8a0728ec7dac9" prefix="" category="inline-code"></block></block>
   <block id="4a656bcd346e5f1023e21d7fac8f2d76" category="cell">適用於安裝指令碼的 CloudFront CDN</block>
   <block id="21537974d58e73d4f001422c574e1bbe" category="cell">Helm 下載</block>
@@ -1393,7 +1390,6 @@
   <block id="dcc17049fdaa76990653b7d2aabc71c7" category="summary">準備您的 Kubernetes 叢集、安裝程式主機、節點、NFS 伺服器和儲存設備，以便在 RKE2、OpenShift 或 AKS 上進行 AIDE 多節點部署。</block>
   <block id="ae695f0f0361fafcf3da24115329f824" category="doc">AI Data Engine 多節點部署的先決條件</block>
   <block id="8c0a1019dad7a489e1b99d54b96239a2" category="paragraph">對於 AI Data Engine（AIDE）的多節點部署，您需要自備 Kubernetes 叢集。安裝程式會將 AI Data Engine 部署到您現有的叢集上，但不會對其進行資源配置或管理。在執行安裝命令之前，請準備好叢集、節點、儲存設備和安裝程式主機。</block>
-  <block id="c224a5a11d593d4f7e01ab8a11059502" category="paragraph">在執行安裝命令之前，您的環境必須符合下列各節中的要求。有關節點規模、支援的 Kubernetes 版本和網路連接埠，請參閱 <block ref="0be0e04edd1e19a89ae931415ae02878" category="inline-link-macro-rx"></block>。</block>
   <block id="4844ec1d8a42d1100e6f7bb0f39a2cad" category="section-title">安裝程式主機</block>
   <block id="0af22c08a9682a1b5551f2c40ef42177" category="paragraph">安裝程式主機是一台輕量級的管理機器。它不會執行 AI Data Engine 工作負載。它必須是一台具備 bash 且能對 Kubernetes API 伺服器進行網路存取的 Linux 機器。不支援 macOS。在此頁面執行 shell 命令之前，請切換至 bash。</block>
   <block id="3d4158395029db52fb15ff297a9a394b" category="list-text">您有目標叢集的有效 kubeconfig。請使用 <block ref="e4a4207f8bf565231016175954c7026e" prefix=" " category="inline-code"></block> 選項或 <block ref="39e7fa5a13dbc25a4aa8c4b323cd657c" prefix=" " category="inline-code"></block> 環境變數指定它。如果您未提供，安裝程式會提示您輸入。目前的 context 必須指向您要部署的叢集。若要檢查或變更它，請執行 <block ref="2656ce1936ea895c17641683801bdc23" prefix=" " category="inline-code"></block> 或 <block ref="f55af5cd97880fb1c558c69087661e4d" prefix=" " category="inline-code"></block>。</block>
@@ -1497,7 +1493,6 @@
   <block id="63fbcad14d09ac92e5ddbeb72c4a531e" category="summary">透過驗證存取、磁碟空間、防火牆規則和作業系統套件，為 AIDE 單一節點部署準備 Linux 虛擬機器。</block>
   <block id="fdabbae2ea771ccbc5a636c532a6962c" category="doc">AI Data Engine 單一節點部署先決條件</block>
   <block id="8afda58017aef89a3ba5c91dac8b54ea" category="paragraph">對於 AI Data Engine （AIDE） 的單一節點部署，您需要提供一台 Linux 虛擬機器。安裝程式會安裝 k3s，使用本機 hostPath 儲存設備作為 AIDE 組態 Volume，並設定核心參數、主機目錄和 Kubernetes 資源。在執行安裝命令之前，請先準備好虛擬機器，檢查其存取和工具、可用磁碟空間、防火牆規則以及作業系統套件。</block>
-  <block id="40fe65a783e02abdc6b88be53ead7d6b" category="paragraph">在執行安裝命令之前，您的虛擬機器必須符合下列各節的要求。如需虛擬機器規模、支援的作業系統和網路連接埠，請參閱 <block ref="0be0e04edd1e19a89ae931415ae02878" category="inline-link-macro-rx"></block>。</block>
   <block id="ba342b03a50cdb07fcc68a8cb4fb96ff" category="section-title">存取與工具</block>
   <block id="9a988773c5cc3c35549fe88046cf121d" category="list-text">目標主機有可用的 bash 4.0 或更新版本、curl 和 tar。不支援 macOS，因為它隨附 bash 3.2。</block>
   <block id="c804d9362d4d66c4ebf404eb764dab6a" category="list-text">如果未安裝 curl 或 tar，請在基於 RHEL 的發行版上使用<block ref="d81239c330a854df2a922bea81097e89" prefix=" " category="inline-code"></block>，或在 Ubuntu 上使用<block ref="e6ee19c965e5744199c71ed035fe5c82" prefix=" " category="inline-code"></block>來安裝它們。</block>
@@ -1783,7 +1778,6 @@
   <block id="936e058b15ea787f6bc9a971aaf24e1f" category="paragraph">AI Data Engine （AIDE） 中的受控 AI 存取使用 Microsoft Entra ID 來驗證使用者。身為 Microsoft Entra ID 系統管理員，您需要在 Microsoft Entra 管理中心註冊 AI Data Engine，定義範圍和應用程式角色，並為您的 AI 用戶端新增重新導向 URI，以便使用者可以登入並使用其授權的集合。</block>
   <block id="43999909ee68ea44192dae886a041d2a" category="inline-link-macro">將 AI Data Engine 連接到 Microsoft Entra ID</block>
   <block id="0dc59f89716e7b064954bdf21f449918" category="paragraph">完成後，請將您記錄的值提供給 AI Data Engine 系統管理員，該管理員會在 NetApp Console 中將 AI Data Engine 連接到 Entra ID。請參閱 <block ref="372f117c1d66b40cd1cfbd31a1d171f4" category="inline-link-macro-rx"></block>。</block>
-  <block id="4c30db20b31b8cc2c37d480412390afa" category="list-text">您擁有一個 Microsoft Entra ID 租戶，並且擁有在該租戶中註冊應用程式和授予同意的角色，例如應用程式系統管理員或雲端應用程式系統管理員。</block>
   <block id="dcc71128e5d6311cccfe38209b60e238" category="inline-link-macro">準備 MCP 主機</block>
   <block id="bcb357763ef48ca9849138bcb92cbe20" category="list-text">您擁有 AI Data Engine 系統管理員在 <block ref="3173ff0938828802e0ba06757f5cebe8" category="inline-link-macro-rx"></block> 中設定的 AIDE 叢集主機名稱。該主機名稱必須位於已註冊的 DNS 網域中，且該網域已在您的 Entra ID 租戶中驗證。</block>
   <block id="10b7e4d452c746034c5e66f413621419" category="section-title">MCP 存取的工作原理</block>
@@ -2077,7 +2071,6 @@
   <block id="198fa813bb7d80ce7892a35b3f4abbfc" category="paragraph">組態完成後，使用者使用其 Entra ID 身分登入 AI 用戶端。然後，用戶端只能搜尋使用者 Entra ID 權限範圍內允許存取的集合。</block>
   <block id="93899fea40d361b66f882984b22f80f3" category="paragraph">存取僅在集合層級授予。您無法授予個別檔案或目錄的存取。</block>
   <block id="63d602b4bcc5881a155ca0f16a3bb853" category="section-title">AI 用戶端如何登入</block>
-  <block id="95504f7236a14adf3d85561c556a60ac" category="paragraph">Microsoft Entra ID 驗證使用者。AI Data Engine MCP 伺服器從不核發權杖，也不保存任何機密。它僅驗證您的 Entra ID 租戶所核發的權杖。</block>
   <block id="7a230a1f005fe159dc9946d2df93f3f2" category="paragraph">當使用者連接 AI 用戶端時，會發生以下情況：</block>
   <block id="86e5ee1a78386b7a74f6f0dfee0a4a17" category="list-text">AI 用戶端在沒有權杖的情況下，向位於<block ref="ff6aa2f1f4b4cc17f5cc79fd17061fdb" prefix=" " category="inline-code"></block> 的 MCP 伺服器傳送第一個請求。伺服器以<block ref="987ec9e1c847709406571048e5a96a18" prefix=" " category="inline-code"></block> 回應，並指向其 OAuth 中繼資料。</block>
   <block id="f473ad179fc6aed8c8b8bf708fb23986" category="list-text">AI 用戶端讀取中繼資料，以了解 Entra ID 頒發者和支援的範圍。</block>
@@ -2479,4 +2472,26 @@
   <block id="ff61beab28830a32f42017a97238b2a8" category="list-text">將您使用<block ref="3086e18244fb07bf2f7a956dfdfd74cc" prefix=" " category="inline-code"></block>提供的 CA 憑證新增至主機信任庫和 AI Data Engine 信任庫。</block>
   <block id="eb200568aee5a705049690b7da595dc2" category="paragraph">您無需設定 k3s Container 執行階段。您提供 CA 憑證，安裝程式會將其新增至信任儲存區。</block>
   <block id="a7e20f61a117c0d692a550f65168769c" category="cell">輸入 CA 檔案或目錄的路徑。如果 Proxy 憑證是由公用 CA 簽署，請按 Enter 鍵。對於 TLS 檢查 Proxy，請輸入所需檢查 CA 憑證的路徑。</block>
+  <block id="48f4baa209bea8500b91225b47b54805" category="summary">在部署 AI Data Engine 之前，請先審查基礎架構、CPU 和連網需求。</block>
+  <block id="cec74616599e680e0a875c7bc9a6afc6" category="paragraph">在部署 AI Data Engine （AIDE）之前，審查您環境的連網、Kubernetes、CPU、規模和作業系統需求。對於單節點部署，您只需提供一個 Linux 虛擬機，AI Data Engine 就會自動配置其他所有元件。對於多節點部署，您需要自備 Kubernetes 叢集。</block>
+  <block id="e04e60d7f100bc3825e91872d36287f9" category="cell">僅當您使用受控 AI 存取（MCP）時才需要。Microsoft Entra ID 租戶探索和簽署金鑰擷取。AIDE 僅支援 Azure 公有（商業）雲端中的 Microsoft Entra ID。</block>
+  <block id="369e7350ff5820b21c2bec57e0396fd6" category="section-title">CPU 要求</block>
+  <block id="8fdcdf745e64916260bf03184417c6fd" category="paragraph">安裝前請確認 CPU 支援。安裝程式不會檢查 CPU。</block>
+  <block id="d5627767b8b2a1d72c9c1f9ede3d05e3" category="paragraph">主機 CPU 或虛擬機器所暴露的虛擬 CPU 必須支援 x86-64-v3 微架構層級。此層級需要 AVX、AVX2、BMI1、BMI2、FMA、F16C、LZCNT <block ref="a9253740a0b0976cbda6c4230a76b4e0" prefix="(" category="inline-code"></block>）、MOVBE 和 XSAVE。一般而言，這表示 Intel Haswell 或更新版本，或是 AMD Excavator 或 Zen 及更新版本。</block>
+  <block id="e4fe2e3a98a4cf3394733c195273012c" category="section-title">驗證 x86-64-v3 支援</block>
+  <block id="f07d5d9f1501e44d4031e81bfbfd656a" category="paragraph">安裝之前，請在單節點主機上，或在多節點部署的每個節點上，執行下列其中一項檢查。</block>
+  <block id="bd9977a5df443d06f9d2b2c5417b929b" category="list-text">檢查系統支援的層級：</block>
+  <block id="517e3a331c5575ab998de85696deb764" category="paragraph">在 RHEL 系統上，請使用<block ref="786209f5ea18ea186d34979aa51f3343" prefix=" " category="inline-code"></block>。輸出必須包含<block ref="d40d6d5e0bc2ace8219c1b23b336cdf0" prefix=" " category="inline-code"></block>。</block>
+  <block id="b1079a86b95dd1cfb5fe408d6d0505ad" category="list-text">檢查 CPU 標誌：</block>
+  <block id="5e7a73e111ddea629f3ea04b9b304a68" category="paragraph">每面旗幟都必須顯示<block ref="a6105c0a611b41b08f1209506350279e" prefix=" " category="inline-code"></block>。</block>
+  <block id="aa5031ed5cd11e9ac62a5e8a648a12ca" category="section-title">VMware VM 相容性</block>
+  <block id="1974b5a9d17bf3b5bfe9b8ce54276582" category="paragraph">在 VMware vSphere 上，舊的 VM 相容性（虛擬硬體）版本可能會對客體隱藏所需的 CPU 功能，即使實體 CPU 和叢集增強型 vMotion 相容性（EVC）模式支援這些功能。例如，硬體版本 10（ESXi 5.5 及更新版本）會隱藏<block ref="ffa899a3ef216c681cd3800f6ab892e3" prefix=" " category="inline-code"></block> 和<block ref="a9253740a0b0976cbda6c4230a76b4e0" prefix=" " category="inline-code"></block>。重新啟動客體並不會改變此情況。</block>
+  <block id="c6a7c38f98fd120a9081f280d2fd2a23" category="list-text">將虛擬機器相容性設定為 ESXi 8.0 及更高版本。</block>
+  <block id="b505be893b9697985f5a60fc9fd2e597" category="list-text">請確保叢集或每部虛擬機器的 EVC 模式不會遮蔽 x86-64-v3 功能。每部虛擬機器的 EVC 設定僅在硬體版本 14 及更新版本中可用。</block>
+  <block id="57f5b0466f32801ebdbaf61298ad5653" category="list-text">已設定的 StorageClass（預設名稱：<block ref="92bf138b666c1c986bd7a1a4dcae9436" prefix=" " category="inline-code"></block>）在叢集上可用，並用於 AIDE 中的有狀態後端服務。</block>
+  <block id="5f660ac2bb2ed68c232700821eb2cf31" category="paragraph">在執行安裝命令之前，您的環境必須滿足下列各節中的要求。有關節點規模、CPU、支援的 Kubernetes 版本和網路連接埠，請參閱 <block ref="0be0e04edd1e19a89ae931415ae02878" category="inline-link-macro-rx"></block>。</block>
+  <block id="44691f4d784f5f74883ffc7c6ff91159" category="paragraph">在執行安裝命令之前，您的虛擬機器必須符合下列各節的要求。有關虛擬機器規模、CPU、支援的作業系統和網路連接埠，請參閱 <block ref="0be0e04edd1e19a89ae931415ae02878" category="inline-link-macro-rx"></block>。</block>
+  <block id="cd9ed8444c557d9fe20e24bea440c610" category="admonition">AIDE 目前僅支援 Azure 公用（商業）雲端中的 Microsoft Entra ID，其透過<block ref="4b71fc62e6f3810d7ef7b1d24dab4efa" prefix=" " category="inline-code"></block>進行驗證。</block>
+  <block id="8524d6c5aa7fd1ea1eef7183ddd4d965" category="list-text">您在 Azure 公用（商業）雲端中擁有一個 Microsoft Entra ID 租戶，並且擁有允許您在該租戶中註冊應用程式和授予同意的角色，例如應用程式管理員或雲端應用程式管理員。</block>
+  <block id="bf5f55045898bc840efaef4f068bfcb0" category="paragraph">Microsoft Entra ID 用於驗證使用者身分。AI Data Engine MCP 伺服器從不核發權杖，也不保存任何機密。它僅驗證您的 Entra ID 租戶所核發的權杖。AIDE 僅支援 Azure 公有雲（商業雲）中的 Microsoft Entra ID，其透過<block ref="4b71fc62e6f3810d7ef7b1d24dab4efa" prefix=" " category="inline-code"></block>進行驗證。</block>
 </blocks>

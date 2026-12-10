@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: deploy/aide-requirements.html 
-keywords: requirements, prerequisites, networking, ports, vm, kubernetes, sizing, flexible sizing, scaling, capacity planning 
-summary: 在部署 AI Data Engine 之前，請先審查基礎架構和連網需求。 
+keywords: requirements, prerequisites, networking, ports, vm, kubernetes, sizing, flexible sizing, scaling, capacity planning, cpu, x86-64-v3, vmware, vm compatibility, hardware version, evc 
+summary: 在部署 AI Data Engine 之前，請先審查基礎架構、CPU 和連網需求。 
 ---
 = AI Data Engine 需求
 :allow-uri-read: 
@@ -11,7 +11,7 @@ summary: 在部署 AI Data Engine 之前，請先審查基礎架構和連網需�
 
 
 [role="lead"]
-在部署 AI Data Engine （AIDE） 之前，請審查您環境的連網、Kubernetes、規模和作業系統需求。對於單節點部署，您只需提供一台 Linux VM，AI Data Engine 就會自動配置其他所有元件。對於多節點部署，您需要自備 Kubernetes 叢集。
+在部署 AI Data Engine （AIDE）之前，審查您環境的連網、Kubernetes、CPU、規模和作業系統需求。對於單節點部署，您只需提供一個 Linux 虛擬機，AI Data Engine 就會自動配置其他所有元件。對於多節點部署，您需要自備 Kubernetes 叢集。
 
 
 
@@ -135,7 +135,7 @@ summary: 在部署 AI Data Engine 之前，請先審查基礎架構和連網需�
 | `\https://support.compliance.api.bluexp.netapp.com` | 日誌和計量串流 | AI Data Engine | 兩者 
 
 
-| `\https://login.microsoftonline.com` | 僅當您使用受控 AI 存取（MCP）時才需要。Microsoft Entra ID 租戶探索和簽署金鑰擷取。 | AI Data Engine | 兩者 
+| `\https://login.microsoftonline.com` | 僅當您使用受控 AI 存取（MCP）時才需要。Microsoft Entra ID 租戶探索和簽署金鑰擷取。AIDE 僅支援 Azure 公有（商業）雲端中的 Microsoft Entra ID。 | AI Data Engine | 兩者 
 
 
 | `\https://d13jb5dapseb36.cloudfront.net` | 適用於安裝指令碼的 CloudFront CDN | 安裝程式 | 兩者 
@@ -208,6 +208,57 @@ AI Data Engine 僅支援此表中列出的經銷和版本。
 
 | AIDE 多節點 | Azure Kubernetes Service （AKS） | v1.34 至 v1.36 | 您提供叢集，可以是共享的，也可以是專用。 
 |===
+
+
+[[cpu-requirements]]
+== CPU 要求
+
+安裝前請確認 CPU 支援。安裝程式不會檢查 CPU。
+
+主機 CPU 或虛擬機器所暴露的虛擬 CPU 必須支援 x86-64-v3 微架構層級。此層級需要 AVX、AVX2、BMI1、BMI2、FMA、F16C、LZCNT (`abm`）、MOVBE 和 XSAVE。一般而言，這表示 Intel Haswell 或更新版本，或是 AMD Excavator 或 Zen 及更新版本。
+
+
+
+[[verify-x86-64-v3-support]]
+[[verify-cpu]]
+=== 驗證 x86-64-v3 支援
+
+安裝之前，請在單節點主機上，或在多節點部署的每個節點上，執行下列其中一項檢查。
+
+* 檢查系統支援的層級：
++
+[source, bash]
+----
+/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 --help | grep x86-64-v
+----
++
+在 RHEL 系統上，請使用 `/lib64/ld-linux-x86-64.so.2`。輸出必須包含 `x86-64-v3 (supported, searched)`。
+
+* 檢查 CPU 標誌：
++
+[source, bash]
+----
+for f in avx avx2 bmi1 bmi2 f16c fma abm movbe xsave; do
+  grep -qw "$f" /proc/cpuinfo && echo "$f: yes" || echo "$f: MISSING"
+done
+----
++
+每面旗幟都必須顯示 `yes`。
+
+
+
+
+
+[[vmware-vm-compatibility]]
+[[vmware-compatibility]]
+=== VMware VM 相容性
+
+在 VMware vSphere 上，舊的 VM 相容性（虛擬硬體）版本可能會對客體隱藏所需的 CPU 功能，即使實體 CPU 和叢集增強型 vMotion 相容性（EVC）模式支援這些功能。例如，硬體版本 10（ESXi 5.5 及更新版本）會隱藏 `bmi2` 和 `abm`。重新啟動客體並不會改變此情況。
+
+* 將虛擬機器相容性設定為 ESXi 8.0 及更高版本。
+* 請確保叢集或每部虛擬機器的 EVC 模式不會遮蔽 x86-64-v3 功能。每部虛擬機器的 EVC 設定僅在硬體版本 14 及更新版本中可用。
+
+
 
 
 [[aide-single-node-deployment-requirements]]
